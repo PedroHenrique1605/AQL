@@ -1,0 +1,61 @@
+CREATE TABLE estoque (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  produto_id INT(100),
+  tipo VARCHAR(100),
+  quantidade INT(100),
+  data_hora DATE,
+  funcionario_id INT(100)
+  );
+
+CREATE TABLE produtos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tamanho VARCHAR(100),
+  cor VARCHAR(10),
+  categoria VARCHAR(20),
+  preco DECIMAL(10,2),
+  codigo_de_barras VARCHAR(50),
+  estoque INT(100),
+  valor_custo DECIMAL(10,2),
+  valor_venda DECIMAL(10,2),
+  fornecedor_id INT(100)
+  );
+  
+ CREATE TABLE funcionários (
+   id INTEGER PRIMARY KEY AUTOINCREMENT,
+   nome VARCHAR(100),
+   setor VARCHAR(100),
+   cargo VARCHAR(100),
+   data_nascimento DATE,
+   endereco VARCHAR(100),
+   CPF VARCHAR(14)
+   );
+   
+ CREATE TABLE fornecedor (
+   id INTEGER PRIMARY KEY AUTOINCREMENT,
+   nome_empresa VARCHAR(100),
+   CNPJ VARCHAR(100)
+   );
+   
+ CREATE TABLE cliente (
+   id INTEGER PRIMARY KEY AUTOINCREMENT,
+   nome VARCHAR(100),
+   data_nascimento DATE,
+   CPF VARCHAR(14),
+   email VARCHAR(100),
+   senha VARCHAR(100),
+   numero_telefone VARCHAR(100)
+   );
+   
+ CREATE TABLE compra (
+   id INTEGER PRIMARY KEY AUTOINCREMENT,
+   cliente_id INT,
+   produto_id INTEGER,
+   quantidade INT(100),
+   total INT(100),
+   data_hora DATE
+   );
+   
+ CREATE TABLE pagamento (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+   
+   
